@@ -1064,6 +1064,12 @@ a[data-role="button"]:hover {
     border: 3px solid transparent;
 }
 
+/* Jellyfin's lazily loaded chunks redeclare `.emby-tab-button { padding: 1.5em }`
+   after this file, so the plain selector loses on library pages. */
+.emby-tabs-slider .emby-tab-button {
+    padding: 0.5em 1.5em;
+}
+
 .emby-tab-button-active {
     background: rgb(var(--abyss-accent)) !important;
     color: #121212 !important;
@@ -2351,6 +2357,21 @@ body:has(#videoOsdPage) .skinHeader .MuiTypography-root.MuiTypography-body1 {
     padding-top: 9.5em !important;
 }
 
+/* Mobile layout: same issue as TV. Tabs get their own row under the header
+   icons and tabbed pages start below it. The safe-area inset is added because
+   the header grows by it on phones with a notch or status bar overlay. */
+.layout-mobile .headerTabs.sectionTabs {
+    margin-top: 0 !important;
+}
+
+.layout-mobile .headerTop {
+    padding: 1em 0 0 !important;
+}
+
+.layout-mobile .libraryPage.withTabs:not(.noSecondaryNavPage) {
+    padding-top: calc(8.5em + env(safe-area-inset-top)) !important;
+}
+
 .layout-tv .sliderMarker {
     height: 24px !important;
 }
@@ -2546,7 +2567,8 @@ body:has(#videoOsdPage) .skinHeader .MuiTypography-root.MuiTypography-body1 {
         border-radius: 12px !important;
     }
 
-    .emby-tab-button {
+    .emby-tab-button,
+    .emby-tabs-slider .emby-tab-button {
         padding: 0.4em 1.2em;
     }
 
